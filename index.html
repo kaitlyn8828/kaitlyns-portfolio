@@ -194,6 +194,7 @@ h1.cs-title{font-size:clamp(2.2rem,5vw,3.8rem);color:#C86188;font-weight:700;lin
 .contrib{margin-top:48px}.contrib dl{margin:14px 0 0;border-top:1px solid rgba(200,97,136,.25);padding-top:10px}.contrib div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 32px;padding:12px 0}.contrib dt{color:var(--mute)}.contrib dd{margin:0}@media (max-width:600px){.contrib div{grid-template-columns:1fr;padding:10px 0}}
 .intro{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}.cs .intro h2{font-weight:400;max-width:none}.intro h2 b{font-weight:700}.try{font-size:clamp(1.1rem,1.8vw,1.4rem);color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;white-space:nowrap;transition:color .2s}.try:hover{color:#C86188}
 .cs h2{font-size:clamp(1.5rem,2.8vw,2.2rem);font-weight:500;line-height:1.2;letter-spacing:-.01em;margin-top:6px;max-width:26ch}
+.cs h2.one{max-width:none;white-space:nowrap;font-size:min(clamp(1.5rem,2.8vw,2.2rem),4.2vw)}
 .cs .txt{max-width:64ch;margin-top:16px;font-size:clamp(1rem,1.3vw,1.125rem)}
 .ph{border-radius:24px;background:var(--card);display:grid;place-items:center;color:var(--mute);font-size:14px}
 .wide16{aspect-ratio:16/9;margin-top:32px}
@@ -253,6 +254,7 @@ h1.cs-title{font-size:clamp(2.2rem,5vw,3.8rem);color:#C86188;font-weight:700;lin
 .ticker-track{display:flex;width:max-content;animation:tick 34s linear infinite}
 .ticker:hover .ticker-track{animation-play-state:paused}
 .ticker .tile{flex:none;width:clamp(180px,22vw,280px);margin-right:20px}
+.tile.vid{position:relative;overflow:hidden;background:#fff!important}.tile.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.ticker .tile.vid{width:calc(clamp(180px,22vw,280px) * 16 / 9);aspect-ratio:16/9}.tile.vid::after{content:"";position:absolute;inset:0;border:1.5px solid #C86188;border-radius:inherit;pointer-events:none}
 @keyframes tick{from{transform:translateX(-33.3333%)}to{transform:translateX(0)}}
 @media (prefers-reduced-motion:reduce){.ticker{overflow-x:auto}}
 .stats.two{grid-template-columns:1fr 1fr}
@@ -324,6 +326,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 .dot{transition-property:width,height,border-radius,background-color,opacity,rotate}
 .dot:not(.view){width:22px;height:22px;border-radius:0;-webkit-mask:url('cursor-flower.png') center/100% 100% no-repeat;mask:url('cursor-flower.png') center/100% 100% no-repeat}
 .dot.hot{width:25px;height:25px}
+.dot.view{width:132px;height:34px;max-height:34px;border-radius:0;background-color:#C86188;-webkit-mask:url('cursor-pill.png') center/100% 100% no-repeat;mask:url('cursor-pill.png') center/100% 100% no-repeat}
 @media (hover:hover) and (pointer:fine){html.cc,html.cc *{cursor:none!important}}
 @media (hover:none),(pointer:coarse){.dot{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -332,14 +335,22 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
   .sayhi,.menu-btn{display:inline-block;background:var(--skpill);color:var(--ink);border:1px solid var(--ink);border-radius:99px;font:inherit;font-size:15px;cursor:pointer;line-height:1.2}
   .sayhi{padding:10px 26px}
   .menu-btn{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;padding:12px 28px;font-size:17px}
-  nav{position:fixed;left:12px;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:30;flex-direction:column;align-items:flex-start;gap:8px;background:none;padding:0;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility 0s .25s}
+  nav{position:fixed;left:12px;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:30;flex-direction:column;align-items:flex-start;gap:8px;background:none;padding:0;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .3s}
   header.open nav{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease}
   nav a{background:var(--skpill);color:var(--ink);border:1px solid var(--ink);padding:10px 26px;font-size:16px}
   nav a:hover{background:var(--bubble)}
+  nav a{opacity:0;transform:translateX(-36px);transition:opacity .18s ease,transform .25s ease}
+  header.open nav a{opacity:1;transform:none;transition:opacity .3s ease,transform .5s cubic-bezier(.22,1.25,.36,1)}
+  header.open nav a:nth-child(3){transition-delay:0s}
+  header.open nav a:nth-child(2){transition-delay:.08s}
+  header.open nav a:nth-child(1){transition-delay:.16s}
   .toggle{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;width:70px;height:38px;max-width:none}
   .toggle .knob{width:30px;height:30px;top:4px;right:4px;font-size:19px}
   :root[data-theme="dark"] .toggle .knob{transform:translateX(-32px)}
   footer{padding-bottom:84px}
+  html.cs-on .sayhi{display:none}
+  html.cs-on header{position:relative}
+  html.cs-on .side{top:0}
 }
 </style>
 </head>
@@ -400,7 +411,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 
   <section id="play">
     <div class="playhead"><h3>Play</h3><a href="#">See the playground</a></div>
-    <div class="ticker"><div class="ticker-track"><a class="tile" href="#">Zines</a><a class="tile" href="#">Colour and mood</a><a class="tile" href="#">Vinyl Moods</a><a class="tile" href="#">Motion tests</a><a class="tile" href="#" aria-hidden="true" tabindex="-1">Zines</a><a class="tile" href="#" aria-hidden="true" tabindex="-1">Colour and mood</a><a class="tile" href="#" aria-hidden="true" tabindex="-1">Vinyl Moods</a><a class="tile" href="#" aria-hidden="true" tabindex="-1">Motion tests</a><a class="tile" href="#" aria-hidden="true" tabindex="-1">Zines</a><a class="tile" href="#" aria-hidden="true" tabindex="-1">Colour and mood</a><a class="tile" href="#" aria-hidden="true" tabindex="-1">Vinyl Moods</a><a class="tile" href="#" aria-hidden="true" tabindex="-1">Motion tests</a></div></div>
+    <div class="ticker"><div class="ticker-track"><a class="tile" href="#">Zines</a><a class="tile" href="#">Colour and mood</a><a class="tile" href="#">Vinyl Moods</a><a class="tile vid" href="#"><video src="bunidash-16x9.mp4" autoplay muted loop playsinline preload="auto" aria-label="Bunidash logo animation: a pink bunny pops up beside the Bunidash wordmark"></video></a><a class="tile" href="#" aria-hidden="true" tabindex="-1">Zines</a><a class="tile" href="#" aria-hidden="true" tabindex="-1">Colour and mood</a><a class="tile" href="#" aria-hidden="true" tabindex="-1">Vinyl Moods</a><a class="tile vid" href="#" aria-hidden="true" tabindex="-1"><video src="bunidash-16x9.mp4" autoplay muted loop playsinline preload="auto"></video></a><a class="tile" href="#" aria-hidden="true" tabindex="-1">Zines</a><a class="tile" href="#" aria-hidden="true" tabindex="-1">Colour and mood</a><a class="tile" href="#" aria-hidden="true" tabindex="-1">Vinyl Moods</a><a class="tile vid" href="#" aria-hidden="true" tabindex="-1"><video src="bunidash-16x9.mp4" autoplay muted loop playsinline preload="auto"></video></a></div></div>
   </section>
 
   </div>
@@ -418,7 +429,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
       <p class="prev">Prev @ YomuHub</p>
       <p>For me, design isn’t just about solving problems. It’s about finding the details that change how something feels to use. That curiosity has taken me across <b>editorial, product, and experience design</b>, where I prototype and test ideas.</p>
       <p>Every product, interface, and brand has a narrative to tell, whether intentionally or not, and I enjoy <mark>exploring the reasons behind things</mark>.</p>
-      <div class="alinks"><a href="mailto:kaitlyn8828@gmail.com">Email</a><a href="https://drive.google.com/file/d/1nu7-qdXEWP5TPjcwFzKoXePFduYakiCU/view?usp=sharing">Resume</a><a href="https://www.linkedin.com/in/kaitlynilee/">LinkedIn</a></div>
+      <div class="alinks"><a href="mailto:kaitlyn8828@gmail.com">Email</a><a href="https://drive.google.com/file/d/1bTF1osw-pyER8eT5-602EvQULE81LXR1/view?usp=drivesdk">Resume</a><a href="https://www.linkedin.com/in/kaitlynilee/">LinkedIn</a></div>
     </div>
   </section>
 
@@ -563,7 +574,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
         <h2>Designing for two sides of the exchange</h2>
         <p class="txt">YomuHub serves givers, families with too many books who want an easy way to pass them on, and receivers, people who want books cheaply. Designing for both shaped how the app handles onboarding, listing and pickup.</p>
         <p class="eyebrow sub">User journey map</p>
-        <h2>Discovering YomuHub before and after</h2>
+        <h2 class="one">Discovering YomuHub before and after</h2>
         <div class="jmw"><div class="jm">
           <div class="jl"><span class="jc0"><img id="jm-logo" alt="YomuHub logo" width="64" height="64"></span><span class="jlab">Goal</span><span class="jlab">Actions</span><span class="jlab">Thinking</span><span class="jlab pain">Pain points</span><span class="jlab opp">Opportunity</span></div>
           <div class="jcol"><h3 class="jh"><i>1</i>Discover</h3><div class="jcell" data-l="Goal"><ul><li>Clear out books easily</li></ul></div><div class="jcell" data-l="Actions"><ul><li>Hears about the app</li><li>Downloads and signs up</li></ul></div><div class="jcell" data-l="Thinking"><ul><li>“Is this easier than donating?”</li></ul></div><div class="jcell pain" data-l="Pain points"><ul><li>Value unclear in the first 10 seconds</li></ul></div><div class="jcell opp" data-l="Opportunity"><ul><li>Let people browse before signing up</li></ul></div></div>
@@ -605,7 +616,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
         <p class="eyebrow sub" id="yomuhub-website">Website</p>
         <div class="intro"><h2>The YomuHub <b>website</b></h2><a class="try" href="#" target="_blank" rel="noopener" hidden>Visit the site &gt;</a></div>
         <p class="txt">Add a short note on what the website does and what you designed for it.</p>
-        <div class="ph wide16" aria-hidden="true"><span>Add website homepage</span></div>
+        <video class="big" src="yomuhub-website-2.mp4" poster="yomuhub-website-poster-2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Scrolling through the YomuHub website homepage: the hero, how it works, the book drop, and the sign-up forms" style="background:#5b6e68"></video>
         <div class="two"><div class="ph" aria-hidden="true"><span>Add website page</span></div><div class="ph" aria-hidden="true"><span>Add mobile view</span></div></div>
       </section>
 
@@ -693,7 +704,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
       <p>Got an idea that needs to feel clear? Let’s build it.</p>
       <div class="links">
         <a href="mailto:kaitlyn8828@gmail.com">Email</a>
-        <a href="https://drive.google.com/file/d/1nu7-qdXEWP5TPjcwFzKoXePFduYakiCU/view?usp=sharing">Resume</a>
+        <a href="https://drive.google.com/file/d/1bTF1osw-pyER8eT5-602EvQULE81LXR1/view?usp=drivesdk">Resume</a>
         <a href="https://www.linkedin.com/in/kaitlynilee/">LinkedIn</a>
       </div>
     </div>
@@ -750,7 +761,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
   function route(){
     var h=location.hash.slice(1),k=null,isAbout=h==='about';
     Object.keys(views).forEach(function(n){if(h.indexOf(n)===0)k=n});
-    cur=k;home.hidden=isAbout||!!k;about.hidden=!isAbout;
+    cur=k;home.hidden=isAbout||!!k;about.hidden=!isAbout;document.documentElement.classList.toggle('cs-on',!!k);
     Object.keys(views).forEach(function(n){views[n].hidden=n!==k});
     document.title=k?names[k]+' | Kaitlyn Lee':isAbout?'About | Kaitlyn Lee':'Kaitlyn Lee | UX/UI Designer';
     var t=(!isAbout&&h&&h!==k)?document.getElementById(h):null;
