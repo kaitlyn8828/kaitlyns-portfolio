@@ -125,8 +125,8 @@ img.cam{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 24px rgba
 .cam-screen{flex:1;aspect-ratio:4/3.1;border-radius:10px;background:var(--bubble);display:grid;place-items:center;font-size:14px;color:#2b0f1c}
 .cam-dial{width:16%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b4b4c0)}
 .stage{position:relative;height:clamp(260px,34vw,360px);display:flex;justify-content:center;align-items:flex-end}
-.folder{position:relative;width:min(340px,70%);height:58%;background:var(--bubble);border-radius:18px;display:grid;place-items:center;color:#C86188;font-size:56px}
-.folder::before{content:"";position:absolute;left:0;top:-14px;width:38%;height:22px;background:var(--bubble);border-radius:12px 12px 0 0}
+.folder{position:relative;width:min(340px,70%);height:58%;background:var(--bubble);border-radius:0 18px 18px 18px;display:grid;place-items:center;color:#C86188;font-size:56px}
+.folder::before{content:"";position:absolute;left:0;top:-14px;width:38%;height:32px;background:var(--bubble);border-radius:12px 12px 0 0}
 .icons{position:absolute;bottom:50%;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:flex-end}
 .ic{display:grid;place-items:center;width:clamp(44px,6vw,64px);aspect-ratio:1;border-radius:14px;color:#fff;font-style:normal;font-weight:700;font-size:1.05rem}
 .ic:nth-child(odd){margin-bottom:14px}
@@ -153,8 +153,8 @@ img.cam{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 24px rgba
 .stage:is(.open,:not(.tap):has(.folder:hover,.icons:hover)) .ic:nth-child(5){transition-delay:.2s}
 .ai{background:#330000;color:#ff9a00}.ps{background:#001e36;color:#31a8ff}.id{background:#49021f;color:#ff3366}.ac{background:#b30b00}
 .fg{background:conic-gradient(#f24e1e,#a259ff,#1abcfe,#0acf83,#f24e1e)}
-.pill{position:absolute;padding:6px 14px;border-radius:99px;background:var(--bubble);color:var(--ink);font-size:14px}
-.p1{left:6%;top:16%}.p2{right:6%;top:22%}.p3{left:10%;bottom:14%}.p4{right:9%;bottom:10%}
+.pill{position:absolute;padding:6px 14px;border-radius:99px;background:var(--bubble);color:var(--ink);font-size:14px;border:1px solid var(--ink)}
+.p1{left:6%;top:16%}.p2{right:6%;top:22%}.p3{left:10%;bottom:14%}.p4{right:9%;bottom:10%}.p5{left:0;top:44%}.p6{right:1%;top:46%}.p7{left:16%;top:-4%}.p8{right:15%;top:-2%}
 h3.skh{text-align:center;margin:28px 0 8px}
 .skp{text-align:center;color:var(--mute);max-width:46ch;margin:0 auto 48px}
 @media (max-width:900px){.a-intro{grid-template-columns:1fr}.pill{display:none}}
@@ -444,6 +444,8 @@ html.pg-on header{background:none}
 #v-playground .flower.pg-fl-tl{left:-3vw;top:-4vh;transform:rotate(180deg)}
 #v-playground .flower.pg-fl-br{right:-3vw;bottom:-4vh}
 @media (max-width:700px){#v-playground .flower.pg-fl{height:clamp(220px,62vw,300px);opacity:.8}}
+.pg-sub{display:inline-grid;text-align:center}.pg-sub>span{grid-area:1/1}.pg-ghost{visibility:hidden}
+.pg-typed .cursor{width:.07em;height:1em;vertical-align:-.12em;margin-right:-.12em}.pg-rest{visibility:hidden}
 .pg-ui{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:25;display:flex;gap:6px;padding:6px;border-radius:99px;background:#b24c73;box-shadow:0 12px 30px -12px rgba(43,15,28,.5)}
 .pg-btn{display:inline-flex;align-items:center;gap:8px;height:40px;min-width:40px;justify-content:center;padding:0 12px;border:0;border-radius:99px;background:transparent;color:#fff;font:500 14px/1 "Space Grotesk",system-ui,sans-serif;cursor:pointer;transition:background .2s}
 .pg-btn:hover,.pg-btn:focus-visible{background:rgba(255,255,255,.22);outline:none}
@@ -539,7 +541,7 @@ html.pg-on header{background:none}
       <svg class="stk star" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 61,38 95,38 68,58 79,92 50,72 21,92 32,58 5,38 39,38" fill="#C86188" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 3" stroke-linejoin="round"/></svg><svg class="stk bloom" viewBox="0 0 100 100" aria-hidden="true"><g fill="#f3b6cd" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 3"><circle cx="50" cy="24" r="19"/><circle cx="73" cy="38" r="19"/><circle cx="73" cy="64" r="19"/><circle cx="50" cy="77" r="19"/><circle cx="27" cy="64" r="19"/><circle cx="27" cy="38" r="19"/><circle cx="50" cy="50" r="19" fill="#f8d3e1"/></g></svg>
     </figure>
     <div class="a-text">
-      <div class="bubble"><h1 class="a-title">Hi, I’m Kaitlyn!</h1></div>
+      <div class="bubble"><h1 class="a-title" aria-label="Hi, I’m Kaitlyn!"><span class="pg-sub" aria-hidden="true"><span class="pg-ghost">Hi, I’m Kaitlyn!</span><span class="pg-typed ab-typed"></span></span></h1></div>
       <div class="a-meta"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Toronto</span><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3z"/><path d="M5 13.2v4c0 1.7 3.1 3.3 7 3.3s7-1.6 7-3.3v-4l-7 3.8-7-3.8z"/></svg>Bachelor of Design, York University</span></div>
       <p class="prev">Prev @ YomuHub</p>
       <p>For me, design isn’t just about solving problems. It’s about finding the details that change how something feels to use. That curiosity has taken me across <b>editorial, product, and experience design</b>, where I prototype and test ideas.</p>
@@ -559,7 +561,7 @@ html.pg-on header{background:none}
 
   <section>
     <div class="stage" role="button" tabindex="0" aria-expanded="false" aria-label="Skills folder: tap to open and close">
-      <span class="pill p1">Web design</span><span class="pill p2">Visual design</span><span class="pill p3">Brand strategy</span><span class="pill p4">Vibe coding</span>
+      <span class="pill p1">Web design</span><span class="pill p2">Visual design</span><span class="pill p3">Brand strategy</span><span class="pill p4">Vibe coding</span><span class="pill p5">Interaction design</span><span class="pill p6">Prototyping</span><span class="pill p7">Typography</span><span class="pill p8">Motion design</span>
       <div class="icons" aria-hidden="true"><i class="ic ai logo"><img src="icon-ai.png" alt=""></i><i class="ic ps logo"><img src="icon-ps.png" alt=""></i><i class="ic fg logo"><img src="icon-fg.png" alt=""></i><i class="ic id logo"><img src="icon-id.png" alt=""></i><i class="ic cl logo"><img src="icon-claude.png" alt=""></i></div>
       <div class="folder" aria-hidden="true"><span class="hash"></span></div>
     </div>
@@ -835,7 +837,7 @@ html.pg-on header{background:none}
     <div class="pg-world" id="pg-world">
       <div class="pg-title">
         <h1>Playground</h1>
-        <p>Playground for creative experiments,<br>illustrations &amp; graphics</p>
+        <p aria-label="Playground for creative experiments, illustrations &amp; graphics"><span class="pg-sub" aria-hidden="true"><span class="pg-ghost">Playground for creative experiments,<br>illustrations &amp; graphics</span><span class="pg-typed"></span></span></p>
       </div>
     </div>
   </div>
@@ -1068,12 +1070,32 @@ html.pg-on header{background:none}
   lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
   lb.addEventListener('close',function(){lbm.innerHTML=''});
 
+  /* ---- subtitle typing ---- */
+  function esc(c){return c==='&'?'&amp;':c==='\n'?'<br>':c}
+  function typer(el,TXT,speed){
+    var tt;return function(){
+      clearTimeout(tt);var J=function(x){return x.split('').map(esc).join('')};
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.innerHTML=J(TXT);return}
+      var i=0;
+      (function step(){
+        el.innerHTML=J(TXT.slice(0,i))+'<i class="cursor"></i><span class="pg-rest">'+J(TXT.slice(i))+'</span>';
+        if(i<TXT.length){i++;tt=setTimeout(step,/[,!]/.test(TXT[i-1])?260:speed)}
+        else tt=setTimeout(function(){el.innerHTML=J(TXT)},2400);
+      })();
+    };
+  }
+  var typeSub=typer(view.querySelector('.pg-typed'),'Playground for creative experiments,\nillustrations & graphics',38);
+  var abEl=document.querySelector('.ab-typed');
+  if(abEl){var typeAb=typer(abEl,'Hi, I\u2019m Kaitlyn!',70),abOn=false;
+    var abSync=function(){var on=location.hash==='#about';if(on&&!abOn)setTimeout(typeAb,250);abOn=on};
+    addEventListener('hashchange',abSync);abSync();}
   /* ---- routing ---- */
   var on=false;
   function sync(){
     var want=location.hash==='#playground';
     if(want===on)return;on=want;
     view.hidden=!want;main.hidden=want;document.documentElement.classList.toggle('pg-on',want);
+    if(want)typeSub();
     if(want){document.title='Playground | Kaitlyn Lee';hint.classList.remove('gone');requestAnimationFrame(function(){goHome(false);stage.focus({preventScroll:true})})}
     else{try{lb.open&&lb.close()}catch(_){}}
     view.querySelectorAll('video').forEach(function(v){if(want){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()});
