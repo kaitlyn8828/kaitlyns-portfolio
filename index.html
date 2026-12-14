@@ -406,8 +406,7 @@ nav a:hover .rl i,nav a:focus-visible .rl i,nav a.roll .rl i{transform:translate
 .mroll.go>span{transform:translateY(-1.2em);width:var(--w1)}
 .menu-btn,nav a{font-kerning:none;font-feature-settings:"kern" 0}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-nav{position:relative}
-nav a{position:relative;z-index:1}
+@media (min-width:701px){nav{position:relative}nav a{position:relative;z-index:1}}
 .nav-pill{position:absolute;top:6px;left:0;height:calc(100% - 12px);width:0;border-radius:99px;background:rgba(255,255,255,.28);opacity:0;pointer-events:none;z-index:0;transition:transform .22s cubic-bezier(.33,1,.68,1),width .22s cubic-bezier(.33,1,.68,1),opacity .15s ease}
 .nav-pill.snap{transition:opacity .15s ease}
 @media (min-width:701px){nav.has-pill a:hover{background:transparent}}
