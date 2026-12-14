@@ -422,24 +422,7 @@ nav a:hover .rl i,nav a:focus-visible .rl i,nav a.roll .rl i{transform:translate
 .ticker .tile.vid.vinyl{width:calc(var(--tk) * 960 / 578);aspect-ratio:960/578;background:#f6f1e7!important}
 .tile.vid.vinyl::after{display:none}
 
-.syn{--sh:#6a5fc9;--sb:#ecebfb;--sf:#fbdce8;--sa:#f4f4f4;margin-top:28px;container-type:inline-size}
-:root[data-theme="dark"] .syn{--sb:#2a2640;--sf:#3b2230;--sa:#241a20}
-.syn table{width:calc(100% + 10px);table-layout:fixed;border-collapse:separate;border-spacing:5px;margin:-5px;font-size:13px;line-height:1.35}
-.syn thead td{width:78px}
-.syn th[scope=col]{background:var(--sh);color:#fff;border-radius:12px;padding:10px;font-weight:500;text-align:left;vertical-align:bottom}
-.syn th[scope=row]{color:var(--ink);font-weight:700;text-align:right;padding:0 6px 0 0;font-size:13px}
-.syn td{border-radius:12px;padding:10px;vertical-align:top;color:var(--ink);overflow-wrap:break-word;hyphens:auto}
-.syn .beh td{background:var(--sb)}.syn .fb td{background:var(--sf)}.syn .acc td{background:var(--sa)}
-@container (max-width:860px){
-  .syn table,.syn tbody,.syn tr{display:block;width:auto;margin:0}
-  .syn thead{display:none}
-  .syn tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:18px}
-  .syn th[scope=row]{grid-column:1/-1;text-align:left;padding:0 0 2px;font-size:15px}
-  .syn td{display:block}
-  .syn td::before{content:attr(data-l);display:block;font-size:11px;font-weight:700;color:var(--sh);margin-bottom:3px}
-}
-@container (max-width:480px){.syn tr{grid-template-columns:1fr 1fr}}
-:root[data-theme="dark"] .syn td::before{color:#b8b0f5}
+.cs img.big.syn-img{background:#fff;padding:clamp(10px,2vw,24px);border:1px solid rgba(128,128,128,.18)}
 .syn-sum{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
 .syn-card{border-radius:24px;padding:24px;background:var(--card)}
 .syn-card h3{font-size:clamp(1.05rem,1.6vw,1.25rem);font-weight:500;margin:0 0 10px;display:flex;align-items:center;gap:10px}
@@ -632,16 +615,7 @@ html.pg-on header{background:none}
         <p class="eyebrow sub">Synthesis</p>
         <h2>Usability testing with participants aged 25 to 27 with limited investing knowledge</h2>
         <p class="txt">We tested each onboarding screen and sorted what we saw into behaviour, feedback and accessibility to find what was working and where users got stuck.</p>
-        <div class="syn">
-          <table>
-            <thead><tr><td></td><th scope="col">Home</th><th scope="col">Create profile</th><th scope="col">Name</th><th scope="col">Age</th><th scope="col">Current salary</th><th scope="col">Savings</th><th scope="col">Goals</th><th scope="col">Profile completed</th></tr></thead>
-            <tbody>
-              <tr class="beh"><th scope="row">Behaviour</th><td data-l="Home">“Start building a future now” felt motivating</td><td data-l="Create profile">Felt very personalized</td><td data-l="Name">Simple and straightforward</td><td data-l="Age">Preferred typing age over sliding</td><td data-l="Current salary">Dollar sign gives context</td><td data-l="Savings">Wanted separate TFSA and RRSP fields</td><td data-l="Goals">6 goals in small text felt overwhelming</td><td data-l="Profile completed">Checkmark felt satisfying</td></tr>
-              <tr class="fb"><th scope="row">Feedback</th><td data-l="Home">Log in is small and hard to see</td><td data-l="Create profile">No feedback, so users may feel lost</td><td data-l="Name">Progress bar shows where users are</td><td data-l="Age">Selected age is clearly highlighted</td><td data-l="Current salary">No validation for a wrong format</td><td data-l="Savings">Accounts and amounts aren’t separated</td><td data-l="Goals">Goals are unclear to beginners</td><td data-l="Profile completed">Users feel accomplished</td></tr>
-              <tr class="acc"><th scope="row">Accessibility</th><td data-l="Home">Start page is visually appealing</td><td data-l="Create profile">White on dark has good contrast</td><td data-l="Name">Large input, easy to tap</td><td data-l="Age">Slider thumb is hard to grab</td><td data-l="Current salary">Input is clearly labelled</td><td data-l="Savings">Needs separate input fields</td><td data-l="Goals">Text and icons are small</td><td data-l="Profile completed">Checkmark confirms completion</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <img class="big syn-img" src="atlast-synthesis.webp" width="1740" height="640" loading="lazy" alt="Synthesis board of sticky notes for each onboarding screen, from Home to Profile completed, sorted into behaviour, feedback and accessibility findings">
         <div class="syn-sum">
           <div class="syn-card good"><h3>Strengths</h3><ul><li>The progress bar kept users oriented</li><li>Simple single-input screens felt accessible and not overwhelming</li><li>The completion checkmark gave satisfying feedback</li></ul></div>
           <div class="syn-card pain"><h3>Pain points</h3><ul><li>On the goals screen, the icons were unclear and the 6 options felt overwhelming to users with no investing background</li><li>The savings screen needs to explain what counts (TFSA vs RRSP vs general savings), with separate input fields or tooltips for each</li></ul></div>
