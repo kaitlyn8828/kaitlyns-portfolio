@@ -1093,24 +1093,20 @@ html.pg-on header{background:none}
 </script>
 <script>
 /* Analytics: count each view (home, about, play, each case study) as its own page */
-window.goatcounter={no_onload:true};
 (function(){
-  var last=null;
   function page(){
     var h=location.hash.slice(1).toLowerCase(),ks=['atlast','yomuhub','prosperity','playground','about'];
     for(var i=0;i<ks.length;i++){if(h.indexOf(ks[i])===0)return '/'+ks[i]}
     return '/';
   }
-  function count(){
-    var gc=window.goatcounter;if(!gc||!gc.count)return;
+  window.goatcounter={path:function(){return page()}};
+  var last=page();
+  addEventListener('hashchange',function(){
     var p=page();if(p===last)return;last=p;
-    gc.count({path:p,title:document.title});
-  }
-  addEventListener('hashchange',function(){setTimeout(count,50)});
-  var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';
-  s.setAttribute('data-goatcounter','https://kaitlyn-lee.goatcounter.com/count');
-  s.onload=count;document.body.appendChild(s);
+    setTimeout(function(){var gc=window.goatcounter;if(gc&&gc.count)gc.count({path:p,title:document.title})},50);
+  });
 })();
 </script>
+<script data-goatcounter="https://kaitlyn-lee.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
