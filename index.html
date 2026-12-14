@@ -385,6 +385,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 .kv{position:relative;margin:40px 0 0;aspect-ratio:16/10;border-radius:28px;overflow:hidden;display:grid;place-items:center;background:#1a1f4a;isolation:isolate}
 .kv-bg{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;filter:blur(4px) saturate(1.1) brightness(.8);z-index:-1}
 .kv-vid{position:absolute;top:8%;left:50%;transform:translateX(-50%);display:block;height:84%;width:auto;max-width:90%;aspect-ratio:640/836;object-fit:cover;border-radius:6.2%/4.8%;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.kv-vid.kv-phone{top:6%;height:88%;aspect-ratio:328/684;border-radius:17%/8.2%;box-shadow:0 24px 60px rgba(20,16,60,.45)}
 @media (max-width:600px){.kv{aspect-ratio:4/5}.kv-vid{height:86%}}
 .fl-div{position:relative;z-index:0;height:clamp(40px,6vw,90px);margin-top:clamp(24px,4vw,56px)}
 .fl-div .flower{top:50%;left:calc(-1 * clamp(20px,3.5vw,48px) - 11vw);right:auto;height:clamp(340px,36vw,540px);max-width:none;transform:translateY(-50%);-webkit-mask-position:left center;mask-position:left center}
@@ -646,7 +647,7 @@ html.pg-on header{background:none}
       <section id="atlast-final" data-sec>
         <p class="eyebrow">The solution</p>
         <h2>Designing a flow that feels guided and easy to follow</h2>
-        <div class="phones"><div class="ph" aria-hidden="true"></div><div class="ph" aria-hidden="true"></div><div class="ph" aria-hidden="true"></div><div class="ph" aria-hidden="true"></div><div class="ph" aria-hidden="true"></div><div class="ph" aria-hidden="true"></div></div>
+        <figure class="kv" style="background:#6c68c9"><img class="kv-bg" src="atlast-final-bg.webp" alt="" aria-hidden="true"><video class="kv-vid kv-phone" src="atlast-prototype.mp4" poster="atlast-prototype-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the Atlast prototype on a phone, stepping through onboarding from entering a name to connecting a bank"></video></figure>
         <a class="btn" href="https://www.figma.com/proto/W45NMMCuuUEoqHQneTjdJq/desn2012_w2026_project2?node-id=198-505&amp;p=f&amp;t=ZgvUt8SpAUAHlAzU-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=198%3A505&amp;show-proto-sidebar=1" target="_blank" rel="noopener">View prototype</a>
       </section>
 
