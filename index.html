@@ -360,6 +360,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 .dot:not(.view){width:22px;height:22px;border-radius:0;-webkit-mask:url('cursor-flower.png') center/100% 100% no-repeat;mask:url('cursor-flower.png') center/100% 100% no-repeat}
 .dot.hot{width:25px;height:25px}
 .dot.view{width:132px;height:34px;max-height:34px;border-radius:0;background-color:#C86188;-webkit-mask:url('cursor-pill.png') center/100% 100% no-repeat;mask:url('cursor-pill.png') center/100% 100% no-repeat}
+.dot.view.vs{width:74px}
 @media (hover:hover) and (pointer:fine){html.cc,html.cc *{cursor:none!important}}
 @media (hover:none),(pointer:coarse){.dot{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -925,7 +926,7 @@ html.pg-on header{background:none}
   document.documentElement.classList.add('cc');
   addEventListener('mousemove',function(e){d.style.opacity=1;d.style.translate=e.clientX+'px '+e.clientY+'px'},{passive:true});
   document.documentElement.addEventListener('mouseleave',function(){d.style.opacity=0});
-  document.addEventListener('mouseover',function(e){var t=e.target.closest?e.target:null,card=t&&t.closest('.frame'),link=t&&t.closest('a,button');d.classList.toggle('view',!!card);d.classList.toggle('hot',!card&&!!link)});
+  document.addEventListener('mouseover',function(e){var t=e.target.closest?e.target:null,card=t&&t.closest('.frame'),tk=!card&&t&&t.closest('.ticker .tile'),link=t&&t.closest('a,button');if(card||tk)d.querySelector('.dot-t').firstChild.nodeValue=tk?'View':'View Case Study';d.classList.toggle('view',!!(card||tk));d.classList.toggle('vs',!!tk);d.classList.toggle('hot',!card&&!tk&&!!link)});
 })();
 (function(){
   var el=document.getElementById('t'),lines=[el.textContent,'less overwhelming.','easy to navigate.'],n=0,full=lines[0],i=0,del=false;
