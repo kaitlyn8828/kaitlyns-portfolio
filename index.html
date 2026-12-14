@@ -424,6 +424,23 @@ nav a:hover .rl i,nav a:focus-visible .rl i,nav a.roll .rl i{transform:translate
 .tile.vid.vinyl::after{display:none}
 
 .cs img.big.syn-img{background:#fff;padding:clamp(10px,2vw,24px);border:1px solid rgba(128,128,128,.18)}
+.cs .cap{margin-top:12px;font-size:14px;color:var(--mute)}
+.dec{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dec li{border:1px solid rgba(128,128,128,.2);border-radius:18px;padding:16px 20px}
+.dec b{display:block;font-weight:500;margin-bottom:4px}
+.dec span{display:block;color:var(--mute);font-size:.9rem;line-height:1.45}
+.ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.ba-card{background:var(--card);border-radius:24px;padding:18px}
+.ba-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.ba-pair img{display:block;width:100%;height:auto;aspect-ratio:9/19.5;object-fit:cover;object-position:top;border-radius:14px;background:#000}
+.ba-pair figcaption{font-size:12px;color:var(--mute);text-align:center;margin-top:6px}
+.ba-pair .after figcaption{color:#6a5fc9;font-weight:500}
+.ba-arrow{color:#6a5fc9;font-size:18px}
+.ba-card h3{font-size:1rem;font-weight:500;line-height:1.3;margin:16px 0 4px}
+.ba-card p{font-size:.9rem;color:var(--mute);line-height:1.45}
+@media (max-width:1100px){.ba{grid-template-columns:1fr}.ba-card{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:20px;align-items:center}.ba-card h3{margin-top:0}}
+@media (max-width:600px){.ba-card{grid-template-columns:1fr}.dec{grid-template-columns:1fr}}
+@media (max-width:900px){.dec{grid-template-columns:1fr}}
 .syn-sum{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .syn-card{border-radius:18px;padding:16px 20px;background:transparent;border:1px solid rgba(128,128,128,.2)}
 .syn-card h3{font-size:.9rem;font-weight:500;margin:0 0 6px;display:flex;align-items:center;gap:8px}
@@ -586,7 +603,7 @@ html.pg-on header{background:none}
 
   <div id="v-atlast" hidden>
   <div class="cs">
-    <aside class="side" aria-label="Project sections"><ul><li class="ind" aria-hidden="true"></li><li><a href="#atlast">Overview</a></li><li><a href="#atlast-challenge">The Challenge</a></li><li><a href="#atlast-research">Research</a></li><li><a href="#atlast-goal">Design Goal</a></li><li><a href="#atlast-decisions">Design Decision</a></li><li><a href="#atlast-final">Final Design</a></li><li><a href="#atlast-impact">Impact</a></li><li><a href="#atlast-reflection">Reflection</a></li></ul></aside>
+    <aside class="side" aria-label="Project sections"><ul><li class="ind" aria-hidden="true"></li><li><a href="#atlast">Overview</a></li><li><a href="#atlast-challenge">The Challenge</a></li><li><a href="#atlast-research">Research</a></li><li><a href="#atlast-goal">Design Goal</a></li><li><a href="#atlast-decisions">Design Process</a></li><li><a href="#atlast-testing">Testing</a></li><li><a href="#atlast-final">Final Design</a></li><li><a href="#atlast-impact">Impact</a></li><li><a href="#atlast-reflection">Reflection</a></li></ul></aside>
     <article>
       <section id="atlast" data-sec>
         <a class="back" href="#work">&larr; Back to work</a>
@@ -595,18 +612,19 @@ html.pg-on header{background:none}
         <p class="cs-lead">Retirement planning for young Canadians who don’t know where to start.</p>
         <div class="cps"><span class="cp">UX Research</span><span class="cp">Prototyping</span><span class="cp">App Design</span></div>
         <div class="facts">
-          <div class="fact"><b>Role</b><span>Product Designer</span></div>
+          <div class="fact"><b>Role</b><span>Product Designer<br>Onboarding flow</span></div>
           <div class="fact"><b>Tools</b><span>Figma &amp; Lottielab</span></div>
           <div class="fact"><b>Timeline</b><span>8 weeks</span></div>
           <div class="fact"><b>Team</b><span>Kaitlyn Lee<br>Hayley George<br>Kathleen He<br>Tommy Tan</span></div>
         </div>
         <img class="big" id="cs-hero" alt="ATLAST app screens showing onboarding, goal selection, bank connection and a personalised retirement plan">
+        <p class="cap">The full app was designed by a team of four. I designed the onboarding flow.</p>
       </section>
 
       <section id="atlast-challenge" data-sec>
         <p class="eyebrow">Problem statement</p>
         <h2>Retirement planning is confusing for young adults</h2>
-        <p class="txt">Young Canadians have no clue or direction to begin their retirement planning. Many young adults are overwhelmed when it comes to the topic of retirement planning or don’t know where to start.</p>
+        <p class="txt">Young Canadians want to plan for retirement but don’t know where to begin. Debt, unfamiliar terms like TFSA and RRSP, and the fear of picking the wrong investments leave many overwhelmed before they even start.</p>
       </section>
 
       <section id="atlast-research" data-sec>
@@ -614,20 +632,17 @@ html.pg-on header{background:none}
         <h2>Mapping where young Canadians get stuck on the way to retirement</h2>
         <p class="txt">We followed Ashley, a persona in her early 30s, from researching retirement to setting goals. Her lowest points, feeling overwhelmed by debt and scared of investing, showed us where Atlast could step in.</p>
         <img class="big" src="atlast-journey-map.webp" width="2002" height="995" loading="lazy" alt="User journey map for Ashley, early 30s, across six phases from planning to setting goals, with her actions, thoughts, an emotion curve from confused to hopeful, and design opportunities for each phase" style="background:#6a68cb">
-        <p class="eyebrow sub">Synthesis</p>
-        <h2>Usability testing with participants aged 25 to 27 with limited investing knowledge</h2>
-        <p class="txt">To understand how young Canadians think about retirement, we interviewed 6 participants aged 25 to 27. Sessions focused on financial habits, planning barriers, and emotional relationships with long-term saving.</p>
-        <img class="big syn-img" src="atlast-synthesis.webp" width="1740" height="640" loading="lazy" alt="Synthesis board of sticky notes for each onboarding screen, from Home to Profile completed, sorted into behaviour, feedback and accessibility findings">
-        <div class="syn-sum">
-          <div class="syn-card good"><h3>Strengths</h3><ul><li>The progress bar kept users oriented</li><li>Simple single-input screens felt accessible and not overwhelming</li><li>The completion checkmark gave satisfying feedback</li></ul></div>
-          <div class="syn-card pain"><h3>Pain points</h3><ul><li>On the goals screen, the icons were unclear and the 6 options felt overwhelming to users with no investing background</li><li>The savings screen needs to explain what counts (TFSA vs RRSP vs general savings), with separate input fields or tooltips for each</li></ul></div>
-        </div>
       </section>
 
       <section id="atlast-goal" data-sec>
         <p class="eyebrow">Design goal</p>
         <h2>Collect financial details without feeling intrusive or overwhelming</h2>
         <p class="txt">The onboarding needed to gather income, savings and investments while keeping every step clear, showing progress, and building user confidence along the way.</p>
+        <ul class="dec">
+          <li><b>One question per screen</b><span>Money is a sensitive topic. Asking one thing at a time keeps it from feeling like a long, intimidating form.</span></li>
+          <li><b>Progress on every step</b><span>A “Step 2 of 7” bar shows how close users are to finishing, so they don’t drop off halfway.</span></li>
+          <li><b>Plain language over jargon</b><span>Users with no investing background shouldn’t need to know what an RRSP is to finish setting up.</span></li>
+        </ul>
       </section>
 
       <section id="atlast-decisions" data-sec>
@@ -636,12 +651,39 @@ html.pg-on header{background:none}
         <p class="txt">Before any screens were designed, we mapped out the full user flow for creating the onboarding for the retirement profile. This gave the team a shared understanding of every decision point and input step, ensuring the final design accounted for the complete user journey from entry to completion.</p>
         <img class="big syn-img" src="atlast-user-flow.webp" width="2037" height="549" loading="lazy" alt="User flow for creating a profile: create profile, then input name, age, yearly income, savings and investments, then choose goals; if the user wants changes they return to goals, otherwise their profile is successfully created">
         <p class="eyebrow sub">Onboarding</p>
-        <h2>Crafting the perfect onboarding</h2>
+        <h2>One question at a time</h2>
         <p class="txt">We designed an onboarding flow that collects financial information such as income, savings and investments without feeling intrusive or overwhelming. Every screen was sketched, wireframed, and iterated on before reaching high fidelity, with a focus on clarity, progress, and user confidence at each step.</p>
         <img class="big syn-img" src="atlast-sketches.webp" width="1512" height="1200" loading="lazy" style="width:min(100%,420px)" alt="Hand-drawn sketches of the six onboarding screens: start page with create profile button, name, age picker, current salary, savings and investments with a what counts checklist, and goal selection cards">
         <p class="eyebrow sub">Iterations</p>
-        <h2>Starting in low fidelity kept decisions focused on structure and flow</h2>
+        <h2>Moving from low to high fidelity once the structure was solid</h2>
         <img class="big" src="atlast-wireframes.webp" width="4096" height="1860" loading="lazy" style="background:#1e1e1e" alt="Low-fidelity and high-fidelity wireframes of the eight onboarding screens, from the start page through name, age, salary, savings and goals to profile completed, with the high-fidelity row adding purple buttons and progress bars">
+      </section>
+
+      <section id="atlast-testing" data-sec>
+        <p class="eyebrow">Usability testing</p>
+        <h2>Testing the wireframes with participants aged 25 to 27 with limited investing knowledge</h2>
+        <p class="txt">We put the onboarding in front of young adults who were new to investing and sorted what we saw on each screen into behaviour, feedback and accessibility to find what was working and where they got stuck.</p>
+        <img class="big syn-img" src="atlast-synthesis.webp" width="1740" height="640" loading="lazy" alt="Synthesis board of sticky notes for each onboarding screen, from Home to Profile completed, sorted into behaviour, feedback and accessibility findings">
+        <div class="syn-sum">
+          <div class="syn-card good"><h3>Strengths</h3><ul><li>The progress bar kept users oriented</li><li>Simple single-input screens felt accessible and not overwhelming</li><li>The completion checkmark gave satisfying feedback</li></ul></div>
+          <div class="syn-card pain"><h3>Pain points</h3><ul><li>On the goals screen, the icons were unclear and the 6 options felt overwhelming to users with no investing background</li><li>The savings screen needs to explain what counts (TFSA vs RRSP vs general savings), with separate input fields or tooltips for each</li></ul></div>
+        </div>
+        <p class="eyebrow sub">Iterating from feedback</p>
+        <h2>Turning what we heard into design changes</h2>
+        <div class="ba">
+          <figure class="ba-card">
+            <div class="ba-pair"><figure><img src="atlast-age-before.webp" width="361" height="781" loading="lazy" alt="High-fidelity wireframe of the age screen with a slider from 18 to 99"><figcaption>Before</figcaption></figure><span class="ba-arrow" aria-hidden="true">&rarr;</span><figure class="after"><img src="atlast-age-after.webp" width="296" height="654" loading="lazy" alt="Final age screen with the number 25 between up and down arrows and a note about years until retirement"><figcaption>After</figcaption></figure></div>
+            <figcaption><h3>Age: typing beats sliding</h3><p>Users preferred typing their age and found the slider thumb hard to grab. The slider became a large number with up and down arrows, plus a note on how many years they have until 65.</p></figcaption>
+          </figure>
+          <figure class="ba-card">
+            <div class="ba-pair"><figure><img src="atlast-savings-before.webp" width="361" height="781" loading="lazy" alt="High-fidelity wireframe of the savings screen with a single dollar input and the text TFSA, RESP, etc."><figcaption>Before</figcaption></figure><span class="ba-arrow" aria-hidden="true">&rarr;</span><figure class="after"><img src="atlast-savings-after.webp" width="296" height="654" loading="lazy" alt="Final savings screen with a total savings field and a What counts checklist"><figcaption>After</figcaption></figure></div>
+            <figcaption><h3>Savings: explain what counts</h3><p>Users weren’t sure which accounts to include. A “What counts?” checklist now spells out chequing, RRSPs, TFSAs and investments, and what doesn’t count, with a reassuring “an estimate is fine.”</p></figcaption>
+          </figure>
+          <figure class="ba-card">
+            <div class="ba-pair"><figure><img src="atlast-goals-before.webp" width="361" height="781" loading="lazy" alt="High-fidelity wireframe of the goals screen with six small purple cards and tiny text"><figcaption>Before</figcaption></figure><span class="ba-arrow" aria-hidden="true">&rarr;</span><figure class="after"><img src="atlast-goals-after.webp" width="296" height="654" loading="lazy" alt="Final goals screen with large white cards, each with a short description and a Learn more button"><figcaption>After</figcaption></figure></div>
+            <figcaption><h3>Goals: fewer words, clearer choices</h3><p>Six small cards with tiny text overwhelmed users new to investing. Each goal is now a larger card in plain language, with a Learn more button that explains it before they commit.</p></figcaption>
+          </figure>
+        </div>
       </section>
 
       <section id="atlast-final" data-sec>
