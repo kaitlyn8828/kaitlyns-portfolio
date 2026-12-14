@@ -429,7 +429,7 @@ html.pg-on header{background:none}
 .pg-stage.drag{cursor:grabbing}
 .pg-world{position:absolute;left:0;top:0;transform-origin:0 0}
 .pg-world.tween{transition:transform .6s cubic-bezier(.65,0,.35,1)}
-.pg-item{position:absolute;padding:0;margin:0;border:0;background:none;border-radius:32px;overflow:hidden;cursor:pointer;font:inherit;color:inherit;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.pg-item{position:absolute;padding:0;margin:0;border:0;background:none;border-radius:32px;overflow:hidden;cursor:inherit;font:inherit;color:inherit;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
 .pg-item:hover,.pg-item:focus-visible{transform:scale(1.04)}
 .pg-item:has(video[src="bunidash-16x9.mp4"])::after{content:"";position:absolute;inset:0;z-index:1;border:4px solid #C86188;border-radius:inherit;pointer-events:none}
 .pg-ph{display:grid;place-items:center;background:var(--blush);border:3px dashed var(--bubble);cursor:inherit;pointer-events:none}
@@ -463,11 +463,13 @@ html.pg-on header{background:none}
 .pg-lb-cap{margin:14px 0 0;text-align:center;color:#fff;font-size:17px}
 .pg-x{position:absolute;right:-6px;top:-50px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#2b0f1c;font-size:26px;line-height:1;cursor:pointer}
 @media (max-width:700px){
-  .pg-ui{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+  .pg-ui{bottom:calc(12px + env(safe-area-inset-bottom,0px));gap:2px;padding:4px}
+  .pg-ui .pg-btn{height:38px;min-width:36px;padding:0 8px}
   .pg-fit span{display:none}
-  .pg-hint{bottom:calc(128px + env(safe-area-inset-bottom,0px));font-size:12px}
+  .pg-hint{bottom:calc(68px + env(safe-area-inset-bottom,0px));font-size:12px}
   .pg-x{top:-48px;right:0}
 }
+@media (max-width:379px){.pg-ui{bottom:calc(68px + env(safe-area-inset-bottom,0px))}.pg-hint{bottom:calc(124px + env(safe-area-inset-bottom,0px))}}
 @media (prefers-reduced-motion:reduce){.pg-world.tween{transition:none}}
 </style>
 </head>
@@ -850,11 +852,6 @@ html.pg-on header{background:none}
     <button type="button" class="pg-btn" data-z="home" aria-label="Back to centre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
   </div>
   <p class="pg-hint" id="pg-hint">Drag to explore · zoom out to see the whole picture</p>
-  <dialog class="pg-lb" id="pg-lb" aria-label="Design preview">
-    <button type="button" class="pg-x" aria-label="Close">&times;</button>
-    <div class="pg-lb-media"></div>
-    <p class="pg-lb-cap"></p>
-  </dialog>
 </div>
 
 
@@ -1060,18 +1057,6 @@ html.pg-on header{background:none}
     }
   });
 
-  /* ---- lightbox ---- */
-  var lbm=lb.querySelector('.pg-lb-media'),lbc=lb.querySelector('.pg-lb-cap');
-  world.addEventListener('click',function(e){
-    var el=e.target.closest('button.pg-item');if(!el||moved>6)return;
-    var it=el._it;lbm.innerHTML=media(it,true);lbc.textContent=it[2];lbm.style.aspectRatio=String(it[3]);
-    if(lb.showModal)lb.showModal();else lb.setAttribute('open','');
-    var v=lbm.querySelector('video');if(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}
-  });
-  lb.querySelector('.pg-x').addEventListener('click',function(){lb.close()});
-  lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
-  lb.addEventListener('close',function(){lbm.innerHTML=''});
-
   /* ---- subtitle typing ---- */
   function esc(c){return c==='&'?'&amp;':c==='\n'?'<br>':c}
   function typer(el,TXT,speed){
@@ -1104,6 +1089,27 @@ html.pg-on header{background:none}
   }
   addEventListener('hashchange',sync);sync();
   var rt;addEventListener('resize',function(){if(!on)return;clearTimeout(rt);rt=setTimeout(function(){limits();s=clampS(s);apply(false)},120)});
+})();
+</script>
+<script>
+/* Analytics: count each view (home, about, play, each case study) as its own page */
+window.goatcounter={no_onload:true};
+(function(){
+  var last=null;
+  function page(){
+    var h=location.hash.slice(1).toLowerCase(),ks=['atlast','yomuhub','prosperity','playground','about'];
+    for(var i=0;i<ks.length;i++){if(h.indexOf(ks[i])===0)return '/'+ks[i]}
+    return '/';
+  }
+  function count(){
+    var gc=window.goatcounter;if(!gc||!gc.count)return;
+    var p=page();if(p===last)return;last=p;
+    gc.count({path:p,title:document.title});
+  }
+  addEventListener('hashchange',function(){setTimeout(count,50)});
+  var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter','https://kaitlyn-lee.goatcounter.com/count');
+  s.onload=count;document.body.appendChild(s);
 })();
 </script>
 </body>
