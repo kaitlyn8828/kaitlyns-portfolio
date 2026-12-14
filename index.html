@@ -422,6 +422,22 @@ nav a:hover .rl i,nav a:focus-visible .rl i,nav a.roll .rl i{transform:translate
 .ticker .tile.vid.vinyl{width:calc(var(--tk) * 960 / 578);aspect-ratio:960/578;background:#f6f1e7!important}
 .tile.vid.vinyl::after{display:none}
 
+.syn{--sh:#6a5fc9;--sb:#ecebfb;--sf:#fbdce8;--sa:#f4f4f4;margin-top:28px;overflow-x:auto;-webkit-overflow-scrolling:touch;outline:none}
+.syn:focus-visible{outline:3px solid var(--berry);outline-offset:4px;border-radius:16px}
+:root[data-theme="dark"] .syn{--sb:#2a2640;--sf:#3b2230;--sa:#241a20}
+.syn table{width:100%;min-width:960px;table-layout:fixed;border-collapse:separate;border-spacing:6px;margin:-6px;font-size:14px;line-height:1.4}
+.syn thead td{width:112px}
+.syn th[scope=col]{background:var(--sh);color:#fff;border-radius:14px;padding:12px;font-weight:500;text-align:left;vertical-align:bottom}
+.syn th[scope=row]{position:sticky;left:0;z-index:1;background:var(--bg);color:var(--ink);font-weight:700;text-align:left;padding:12px 8px 12px 0}
+.syn td{border-radius:14px;padding:12px;vertical-align:top;color:var(--ink)}
+.syn .beh td{background:var(--sb)}.syn .fb td{background:var(--sf)}.syn .acc td{background:var(--sa)}
+.syn-sum{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.syn-card{border-radius:24px;padding:24px;background:var(--card)}
+.syn-card h3{font-size:clamp(1.05rem,1.6vw,1.25rem);font-weight:500;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.syn-card h3::before{content:"";width:10px;height:10px;border-radius:50%;background:#6a5fc9}
+.syn-card.pain h3::before{background:#C86188}
+.syn-card ul{margin:0;padding-left:1.1em;line-height:1.5}.syn-card li+li{margin-top:6px}
+@media (max-width:600px){.syn-sum{grid-template-columns:1fr}}
 /* ===== Playground ===== */
 html.pg-on,html.pg-on body{overflow:hidden;height:100%;overscroll-behavior:none}
 html.pg-on header{background:none}
@@ -604,8 +620,23 @@ html.pg-on header{background:none}
         <p class="eyebrow">User research</p>
         <h2>Conducted user interviews with participants aged 24 to 35</h2>
         <p class="txt">To understand how young Canadians think about retirement, we interviewed 6 participants aged 24 to 35. Sessions focused on financial habits, planning barriers, and emotional relationships with long-term saving.</p>
-        <div class="ph wide16" aria-hidden="true"><span>Add research image</span></div>
-        <div class="two"><div class="ph" aria-hidden="true"><span>Add research image</span></div><div class="ph" aria-hidden="true"><span>Add research image</span></div></div>
+        <p class="eyebrow sub">Synthesis</p>
+        <h2>Usability testing with participants aged 25 to 27 with limited investing knowledge</h2>
+        <p class="txt">We tested each onboarding screen and sorted what we saw into behaviour, feedback and accessibility to find what was working and where users got stuck.</p>
+        <div class="syn" role="region" aria-label="Synthesis table, scroll sideways to see every screen" tabindex="0">
+          <table>
+            <thead><tr><td></td><th scope="col">Home</th><th scope="col">Create profile</th><th scope="col">Name</th><th scope="col">Age</th><th scope="col">Current salary</th><th scope="col">Savings</th><th scope="col">Goals</th><th scope="col">Profile completed</th></tr></thead>
+            <tbody>
+              <tr class="beh"><th scope="row">Behaviour</th><td>“Start building a future now” felt motivating and encouraging</td><td>Liked how personalized it was</td><td>Simple and straightforward</td><td>Preferred typing their age over sliding</td><td>Dollar sign gives context</td><td>Needed separate fields for TFSA, RRSP, etc.</td><td>6 goals with small text felt overwhelming</td><td>Checkmark gave a satisfying sense of completion</td></tr>
+              <tr class="fb"><th scope="row">Feedback</th><td>Log in is quite small and hard to see</td><td>No feedback given, so users may feel lost</td><td>Progress bar shows users where they are in the flow</td><td>Selected age is highlighted, clearly showing the input</td><td>No validation feedback, so a wrong format won’t be flagged</td><td>No separation between different accounts and the amount of savings</td><td>Goals are unclear; users don’t have much knowledge of the goals</td><td>Users feel accomplished</td></tr>
+              <tr class="acc"><th scope="row">Accessibility</th><td>The start page is visually appealing</td><td>White text on the dark background has good contrast</td><td>Large input field, easy to tap</td><td>Slider thumb is small and hard to grab</td><td>Input is clearly labelled</td><td>Add separate input fields</td><td>Text and icons are small</td><td>Checkmark and text give the user confirmation</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="syn-sum">
+          <div class="syn-card good"><h3>Strengths</h3><ul><li>The progress bar kept users oriented</li><li>Simple single-input screens felt accessible and not overwhelming</li><li>The completion checkmark gave satisfying feedback</li></ul></div>
+          <div class="syn-card pain"><h3>Pain points</h3><ul><li>On the goals screen, the icons were unclear and the 6 options felt overwhelming to users with no investing background</li><li>The savings screen needs to explain what counts (TFSA vs RRSP vs general savings), with separate input fields or tooltips for each</li></ul></div>
+        </div>
       </section>
 
       <section id="atlast-goal" data-sec>
