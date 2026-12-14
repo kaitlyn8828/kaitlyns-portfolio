@@ -277,6 +277,9 @@ h1.cs-title{font-size:clamp(2.2rem,5vw,3.8rem);color:#C86188;font-weight:700;lin
 .ticker-track{display:flex;width:max-content;animation:tick 34s linear infinite}
 .ticker:hover .ticker-track{animation-play-state:paused}
 .ticker{--tk:clamp(216px,26vw,336px)}
+.ticker{position:relative}
+.ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:clamp(48px,9vw,140px);z-index:2;pointer-events:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);background:linear-gradient(to right,color-mix(in srgb,var(--bg) 70%,transparent),transparent);-webkit-mask-image:linear-gradient(to right,#000 15%,transparent);mask-image:linear-gradient(to right,#000 15%,transparent)}
+.ticker::before{left:0}.ticker::after{right:0;transform:scaleX(-1)}
 .ticker .tile{flex:none;width:var(--tk);margin-right:24px}
 .tile.vid{position:relative;overflow:hidden;background:#fff!important}.tile.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.ticker .tile.vid{width:calc(var(--tk) * 16 / 9);aspect-ratio:16/9}.tile.vid::after{content:"";position:absolute;inset:0;border:1.5px solid #C86188;border-radius:inherit;pointer-events:none}
 @keyframes tick{from{transform:translateX(-33.3333%)}to{transform:translateX(0)}}
