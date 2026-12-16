@@ -400,6 +400,20 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 .iph::after{right:-1.6%;top:24%;height:13%}
 .iph video{position:absolute;top:2.125%;bottom:2.125%;left:4%;right:4%;width:92%;height:95.75%;object-fit:cover;border-radius:11%/5.6%;background:#f8f4ec}
 .iph-island{position:absolute;top:3.3%;left:50%;transform:translateX(-50%);width:30%;height:3.9%;border-radius:99px;background:#000;z-index:1}
+.duo{position:relative;margin-top:32px;border-radius:28px;overflow:hidden;background:linear-gradient(115deg,#3f6669 0%,#6f7a66 45%,#d4a55a 100%);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(10px,3vw,40px);padding:clamp(28px,5vw,56px) clamp(16px,6vw,88px)}
+.duo-col{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.2vw,24px);min-width:0}
+.duo .iph{position:relative;top:auto;left:auto;transform:none;height:auto;width:min(100%,240px)}
+.duo .iph.wd{aspect-ratio:1/1.8825;border-radius:14%/7.4%}
+.duo .iph.wd video,.duo .iph.wd .iph-soon{top:2.125%;bottom:auto;height:95.75%;border-radius:11%/5.6%}
+.duo .iph.wd .iph-island{top:3.3%;height:3.9%}
+.iph-soon{box-sizing:border-box;position:absolute;left:4%;width:92%;display:grid;place-content:center;gap:6px;padding:12%;text-align:center;background:#f8f4ec;color:#395d66}
+.iph-soon b{font-size:clamp(1rem,1.8vw,1.35rem);font-weight:600;line-height:1.15}
+.iph-soon small{font-size:clamp(.7rem,1vw,.85rem);color:#6c7f80;line-height:1.4}
+.iph-soon i{font-style:normal;font-size:clamp(.6rem,.85vw,.72rem);font-weight:600;letter-spacing:.14em;color:#b07a2a}
+.duo-pill{padding:clamp(5px,.8vw,9px) clamp(16px,2.4vw,30px);border-radius:99px;border:2px solid #fff;color:#fff;font-weight:500;font-size:clamp(.95rem,1.7vw,1.35rem);line-height:1.2}
+.duo-pill.g{background:#e3a84f}.duo-pill.r{background:#395d66}
+.duo-swap{width:clamp(40px,7vw,96px);height:auto;margin-top:calc(-1 * clamp(30px,4vw,50px))}
+@media (max-width:600px){.iph-soon{padding:8%}.iph-soon b{font-size:.8rem}.iph-soon i{font-size:.5rem}.iph-soon small{display:none}.iph-soon i{letter-spacing:.08em}}
 @media (max-width:600px){.kv{aspect-ratio:4/5}.kv-vid{height:86%}}
 .fl-div{position:relative;z-index:0;height:clamp(40px,6vw,90px);margin-top:clamp(24px,4vw,56px)}
 .fl-div .flower{top:50%;left:calc(-1 * clamp(20px,3.5vw,48px) - 11vw);right:auto;height:clamp(340px,36vw,540px);max-width:none;transform:translateY(-50%);-webkit-mask-position:left center;mask-position:left center}
@@ -804,7 +818,7 @@ html.pg-on header{background:none}
         <p class="eyebrow">What we built</p>
         <div class="intro"><h2>Introducing <b>YomuHub</b></h2><a class="try" href="https://yomuhub.vercel.app/home" target="_blank" rel="noopener">Try it out here &gt;</a></div>
         <p class="txt">A simple way to give and receive books through local hubs.</p>
-        <div class="phones"><div class="ph" aria-hidden="true"></div><div class="ph" aria-hidden="true"></div><div class="ph" aria-hidden="true"></div><div class="ph" aria-hidden="true"></div><div class="ph" aria-hidden="true"></div><div class="ph" aria-hidden="true"></div></div>
+        <figure class="duo" aria-label="The YomuHub app from both sides of the exchange"><div class="duo-col"><div class="iph wd"><i class="iph-island" aria-hidden="true"></i><video src="yomuhub-giver-3.mp4" poster="yomuhub-giver-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the giver flow in YomuHub: adding a book by scanning its ISBN barcode, filling in the category, age group and condition, then publishing it to the hub"></video></div><span class="duo-pill g">Giver</span></div><svg class="duo-swap" viewBox="0 0 100 92" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 44v-6a16 16 0 0 1 16-16h62M72 6l16 16-16 16" stroke="#e8a443"/><path d="M90 48v6a16 16 0 0 1-16 16H12M28 86 12 70l16-16" stroke="#fff"/></svg><div class="duo-col"><div class="iph wd"><i class="iph-island" aria-hidden="true"></i><div class="iph-soon"><i>RECEIVER VIEW</i><b>Coming soon</b><small>Browsing, requesting and picking up books from the hub.</small></div></div><span class="duo-pill r">Receiver</span></div></figure>
         <p class="eyebrow sub" id="yomuhub-author">Author experience</p>
         <h2>Giving indie authors a shelf of their own</h2>
         <p class="txt">Through the Indie Author Program, authors set up a profile with their pen name, bio, genres and a link to their own site, then land on an Author Dashboard that tracks their books listed, reserved and exchanged.</p>
