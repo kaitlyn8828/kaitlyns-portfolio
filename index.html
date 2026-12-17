@@ -180,8 +180,8 @@ h3.skh{text-align:center;margin:28px 0 8px}
 .cs-kicker{font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.2}
 h1.cs-title{font-size:clamp(2.2rem,5vw,3.8rem);color:#C86188;font-weight:700;line-height:1.05;margin-top:12px;letter-spacing:-.02em}
 .cs-lead{font-size:clamp(1.05rem,1.7vw,1.4rem);margin-top:20px;max-width:46ch}
-.cps{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.cp{background:#6a5fc9;color:#fff;padding:10px 22px;border-radius:99px;font-size:1rem}
+.cps{display:flex;flex-wrap:nowrap;gap:clamp(6px,1vw,10px);margin-top:28px;overflow-x:auto;scrollbar-width:none}.cps::-webkit-scrollbar{display:none}
+.cp{flex:none;white-space:nowrap;background:#6a5fc9;color:#fff;padding:clamp(4px,.6vw,7px) clamp(9px,1.4vw,16px);border-radius:99px;font-size:clamp(.7rem,1.3vw,.875rem);line-height:1.4}
 .facts{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;align-items:flex-start}
 .fact{border:1.5px solid var(--ink);border-radius:16px;padding:14px 22px;min-width:150px}
 .fact b{display:block;font-weight:500;color:#C86188;font-size:.95rem}
@@ -820,7 +820,7 @@ html.pg-on header{background:none}
         <p class="txt">A simple way to give and receive books through local hubs.</p>
         <figure class="duo" aria-label="The YomuHub app from both sides of the exchange"><div class="duo-col"><div class="iph wd"><i class="iph-island" aria-hidden="true"></i><video src="yomuhub-giver-3.mp4" poster="yomuhub-giver-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the giver flow in YomuHub: adding a book by scanning its ISBN barcode, filling in the category, age group and condition, then publishing it to the hub"></video></div><span class="duo-pill g">Giver</span></div><svg class="duo-swap" viewBox="0 0 100 92" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 44v-6a16 16 0 0 1 16-16h62M72 6l16 16-16 16" stroke="#e8a443"/><path d="M90 48v6a16 16 0 0 1-16 16H12M28 86 12 70l16-16" stroke="#fff"/></svg><div class="duo-col"><div class="iph wd"><i class="iph-island" aria-hidden="true"></i><div class="iph-soon"><i>RECEIVER VIEW</i><b>Coming soon</b><small>Browsing, requesting and picking up books from the hub.</small></div></div><span class="duo-pill r">Receiver</span></div></figure>
         <p class="eyebrow sub" id="yomuhub-author">Author experience</p>
-        <h2>Giving indie authors a shelf of their own</h2>
+        <h2 class="one">Giving indie authors a shelf of their own</h2>
         <p class="txt">Through the Indie Author Program, authors set up a profile with their pen name, bio, genres and a link to their own site, then land on an Author Dashboard that tracks their books listed, reserved and exchanged.</p>
         <figure class="kv" style="background:radial-gradient(circle at 84% 18%,#e6b66e 0 9%,transparent 9.3%),radial-gradient(circle at 12% 88%,#4f7d87 0 16%,transparent 16.3%),#395d66"><div class="iph"><i class="iph-island" aria-hidden="true"></i><video src="yomuhub-author-2.mp4" poster="yomuhub-author-poster-2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of editing an author profile in YomuHub: adding a short bio, picking a genre, saving, then landing on the Author Dashboard with books listed, available, reserved and exchanged"></video></div></figure>
         <p class="eyebrow sub" id="yomuhub-website">Website</p>
