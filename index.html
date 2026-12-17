@@ -218,6 +218,9 @@ h1.cs-title{font-size:clamp(2.2rem,5vw,3.8rem);color:#C86188;font-weight:700;lin
 .jcell.opp{background:var(--jgl);box-shadow:inset 0 0 0 1.5px var(--jg)}
 .jcell ul{margin:0;padding-left:1.1em}.jcell li+li{margin-top:4px}
 @container (max-width:720px){.jm{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.jl{display:none}.jcol{grid-row:auto;grid-template-rows:none;gap:6px;margin-bottom:14px}.jcell::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--jtx);margin-bottom:4px}.jcell.opp::before{color:var(--jgx)}}
+@container (max-width:720px){.jm{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 calc(-1 * clamp(20px,3.5vw,48px));padding:0 clamp(20px,3.5vw,48px) 4px;scroll-padding:0 clamp(20px,3.5vw,48px)}.jm::-webkit-scrollbar{display:none}.jcol{flex:0 0 min(82%,320px);margin-bottom:0;scroll-snap-align:start;background:var(--jc);border-radius:18px;padding:10px;gap:6px}.jcol .jcell{padding:8px 10px}.jcol .jcell:not(.pain):not(.opp){background:transparent}}
+.jm-hint{display:none;margin-top:10px;font-size:13px;color:var(--mute)}
+@container (max-width:720px){.jm-hint{display:block}}
 .contrib{margin-top:48px}.contrib dl{margin:14px 0 0;border-top:1px solid rgba(200,97,136,.25);padding-top:10px}.contrib div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 32px;padding:12px 0}.contrib dt{color:var(--mute)}.contrib dd{margin:0}@media (max-width:600px){.contrib div{grid-template-columns:1fr;padding:10px 0}}
 .intro{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}.cs .intro h2{font-weight:500;max-width:none}.intro h2 b{font-weight:inherit}.try{font-size:clamp(1.1rem,1.8vw,1.4rem);color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;white-space:nowrap;transition:color .2s}.try:hover{color:#C86188}
 .cs h2{font-size:clamp(1.5rem,2.8vw,2.2rem);font-weight:500;line-height:1.2;letter-spacing:-.01em;margin-top:6px;max-width:26ch}
@@ -461,6 +464,28 @@ nav a:hover .rl i,nav a:focus-visible .rl i,nav a.roll .rl i{transform:translate
 .cs-hero .cap{margin-top:12px;font-size:14px;color:var(--mute)}
 .cs .cs-kicker:first-child{margin-top:0}
 @media (max-width:700px){.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;margin-top:32px}.fact{border:0;border-radius:0;padding:0}.fact b{font-size:1.05rem;margin-bottom:6px}.fact span{font-size:1rem;line-height:1.85;color:var(--mute);margin-top:0}.fact .tr{display:block;margin:-4px 0 6px;font-size:.8rem;line-height:1.4}.fact .tr+br{display:none}}
+@media (max-width:700px){.cs .side{display:none}.cs{gap:0}}
+.fx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.fx-card{margin:0;background:var(--card);border-radius:24px;padding:14px;display:flex;flex-direction:column}
+.fx-shot{background:none;border-radius:16px;padding:10px 14% 0;display:flex;align-items:flex-start;justify-content:center;flex-shrink:0}
+.fx-shot img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 20px rgba(10,30,32,.35))}
+.fx-card figcaption{padding:14px 6px 6px}
+.fx-card h3{font-size:1rem;font-weight:500;line-height:1.3;margin:0 0 8px}
+.fx-card dl{margin:0;display:grid;gap:8px;font-size:.88rem;line-height:1.45}
+.fx-card dt{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#b07a2a}
+.fx-card dt.fix{color:#395d66}
+:root[data-theme="dark"] .fx-card dt.fix{color:#a9c9cf}
+.fx-card dd{margin:2px 0 0;color:var(--mute)}
+.fx-note{display:flex;gap:14px;align-items:center;margin-top:16px;padding:14px 18px;border-radius:18px;border:1px solid rgba(128,128,128,.2);font-size:.92rem;line-height:1.45;color:var(--mute)}
+.fx-note b{color:var(--ink);font-weight:500}
+.fx-sw{flex:none;display:flex;gap:6px;align-items:center;font-size:12px;font-weight:600}
+.fx-sw span{display:grid;place-items:center;width:44px;height:28px;border-radius:8px;color:#fff}
+#v-yomuhub .syn-card h3::before{background:#395d66}
+#v-yomuhub .syn-card.pain h3::before{background:#e6b66e}
+#v-yomuhub .stat{background:#eef3f3}#v-yomuhub .stat b{color:#395d66}
+:root[data-theme="dark"] #v-yomuhub .stat{background:#1f2d30}:root[data-theme="dark"] #v-yomuhub .stat b{color:#a9c9cf}
+@media (max-width:1100px){.fx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.fx{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1 * clamp(20px,3.5vw,48px));margin-right:calc(-1 * clamp(20px,3.5vw,48px));padding:0 clamp(20px,3.5vw,48px) 4px;scroll-padding:0 clamp(20px,3.5vw,48px)}.fx::-webkit-scrollbar{display:none}.fx-card{flex:0 0 78%;scroll-snap-align:start}.fx-note{flex-direction:column;align-items:flex-start}}
 .cs .cap{margin-top:12px;font-size:14px;color:var(--mute)}
 .dec{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .dec li{border:1px solid rgba(128,128,128,.2);border-radius:18px;padding:16px 20px}
@@ -658,7 +683,7 @@ html.pg-on header{background:none}
         <div class="facts">
           <div class="fact"><b>Role</b><span>Product Designer<br>Onboarding flow</span></div>
           <div class="fact"><b>Tools</b><span>Figma &amp; Lottielab</span></div>
-          <div class="fact"><b>Timeline</b><span>8 weeks</span></div>
+          <div class="fact"><b>Timeline</b><span>Jan – Mar 2026</span></div>
           <div class="fact"><b>Team</b><span>Kaitlyn Lee<br>Hayley George<br>Kathleen He<br>Tommy Tan</span></div>
         </div>
       </section>
@@ -772,8 +797,8 @@ html.pg-on header{background:none}
         <div class="cps"><span class="cp alt">Product Concept</span><span class="cp alt">Design Systems</span><span class="cp alt">Brand Identity</span></div>
         <div class="facts">
           <div class="fact"><b>Role</b><span>UX/UI Designer</span></div>
-          <div class="fact"><b>Tools</b><span>Figma</span></div>
-          <div class="fact"><b>Timeline</b><span>Fall 2026</span></div>
+          <div class="fact"><b>Tools</b><span>Figma &amp; Illustrator</span></div>
+          <div class="fact"><b>Timeline</b><span>Fall – Dec 2026</span></div>
           <div class="fact"><b>Team</b><span>Kaitlyn Lee <small class="tr">Designer</small><br>Tony Tsui <small class="tr">Founder</small><br>Eric Rathod <small class="tr">Developer</small><br>Rimsha Memon <small class="tr">Developer</small></span></div>
         </div>
         <div class="contrib">
@@ -807,7 +832,7 @@ html.pg-on header{background:none}
           <div class="jcol"><h3 class="jh"><i>3</i>Wait for a match</h3><div class="jcell" data-l="Goal"><ul><li>Know the books are wanted</li></ul></div><div class="jcell" data-l="Actions"><ul><li>Checks for reservations</li><li>Waits for alerts</li></ul></div><div class="jcell" data-l="Thinking"><ul><li>“How long will this take?”</li></ul></div><div class="jcell pain" data-l="Pain points"><ul><li>No feedback or timeline</li><li>May give up and bin them</li></ul></div><div class="jcell opp" data-l="Opportunity"><ul><li>Per-book status: Listed, Viewed, Reserved</li><li>“Drop off anytime, we’ll hold it”</li></ul></div></div>
           <div class="jcol"><h3 class="jh"><i>4</i>Hub drop-off</h3><div class="jcell" data-l="Goal"><ul><li>Drop books at the hub</li></ul></div><div class="jcell" data-l="Actions"><ul><li>Books a time</li><li>Checks in with a QR code</li></ul></div><div class="jcell" data-l="Thinking"><ul><li>“Will they take them all?”</li><li>“Is the hub open?”</li></ul></div><div class="jcell pain" data-l="Pain points"><ul><li>Books rejected on arrival</li><li>Unclear hours and location</li></ul></div><div class="jcell opp" data-l="Opportunity"><ul><li>Pre-check condition before leaving home</li></ul></div></div>
           <div class="jcol"><h3 class="jh"><i>5</i>Credit and follow-up</h3><div class="jcell" data-l="Goal"><ul><li>See the reward, feel good</li></ul></div><div class="jcell" data-l="Actions"><ul><li>Checks the balance</li><li>Gives again or receives</li></ul></div><div class="jcell" data-l="Thinking"><ul><li>“Did I get what was promised?”</li></ul></div><div class="jcell pain" data-l="Pain points"><ul><li>Delayed or confusing credit</li><li>No reason to come back</li></ul></div><div class="jcell opp" data-l="Opportunity"><ul><li>Instant credit at check-in</li></ul></div></div>
-        </div></div>
+        </div><p class="jm-hint">Swipe through the 5 stages &rarr;</p></div>
         <p class="eyebrow sub">Personas</p>
         <h2 class="one">Two sides of the exchange</h2>
         <div class="pas">
@@ -823,10 +848,27 @@ html.pg-on header{background:none}
       </section>
 
       <section id="yomuhub-decisions" data-sec>
-        <p class="eyebrow">Design process</p>
+        <p class="eyebrow">Design decisions</p>
         <h2>Building the onboarding flow, then refining it with testing</h2>
         <p class="txt">The front end started in Figma, beginning with the onboarding flow. Before the pilot, I ran usability testing with 6 participants and turned what they struggled with into updated screens.</p>
         <figure class="kv" style="background:radial-gradient(circle at 84% 18%,#e6b66e 0 9%,transparent 9.3%),radial-gradient(circle at 12% 88%,#4f7d87 0 16%,transparent 16.3%),#395d66"><div class="iph"><i class="iph-island" aria-hidden="true"></i><video src="yomuhub-onboarding.mp4" poster="yomuhub-onboarding-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the YomuHub onboarding on a phone: three intro screens for discover, give and pick up, then the create account screen"></video></div></figure>
+        <p class="eyebrow sub">Usability testing</p>
+        <h2 style="max-width:none">Finding the implications before families did</h2>
+        <p class="txt">Before the November 28 pilot, I ran usability testing with 6 first-time users, 3 of them parents, for 15 to 20 minutes each.</p>
+        <div class="stats">
+          <div class="stat"><b>6/6</b><span>understood it was a book exchange from the hero banner</span></div>
+          <div class="stat"><b>6/6</b><span>worked out “1 Credit = 1 Book” without help</span></div>
+          <div class="stat"><b>6/6</b><span>said they would use it</span></div>
+        </div>
+        <div class="syn-sum">
+          <div class="syn-card good"><h3>What worked</h3><ul><li>The hero banner explained the app on its own</li><li>Search plus the Genre dropdown was easy to use</li><li>Scanning auto-filled the title and author when it worked</li><li>Hub pickup made sense to everyone who mentioned it</li></ul></div>
+          <div class="syn-card pain"><h3>Pain points</h3><ul><li>A failed scan gave no error and no way to type the ISBN</li><li>The condition labels weren’t explained</li><li>White text on the yellow background was hard to read</li><li>5 of 6 expected alerts or saved genres that don’t exist yet</li></ul></div>
+        </div>
+        <p class="eyebrow sub">Iterating from feedback</p>
+        <h2 style="max-width:none">Turning what we saw into updated screens</h2>
+        <div class="fx"><figure class="fx-card"><div class="fx-shot"><img src="yomuhub-fix-scan.webp" width="480" loading="lazy" alt="Updated scan screen in YomuHub with a Having trouble scanning this book panel and a field to enter the ISBN manually"></div><figcaption><h3>Scan: a way out when it fails</h3><dl><div><dt>What we saw</dt><dd>2 of 6 scans failed with no error message, and 4 people looked for a place to type the ISBN.</dd></div><div><dt class="fix">What I changed</dt><dd>An error message when a scan fails, plus a manual ISBN field right under the scanner.</dd></div></dl></figcaption></figure><figure class="fx-card"><div class="fx-shot"><img src="yomuhub-fix-condition.webp" width="480" loading="lazy" alt="Updated Add Book form in YomuHub with Like New selected and a short description of that condition below the options"></div><figcaption><h3>Condition: say what each one means</h3><dl><div><dt>What we saw</dt><dd>Givers couldn’t tell Good from Fair, and one worried about misrepresenting a book.</dd></div><div><dt class="fix">What I changed</dt><dd>Tapping Like New, Good or Fair now shows a short description of that condition.</dd></div></dl></figcaption></figure><figure class="fx-card"><div class="fx-shot"><img src="yomuhub-fix-genres.webp" width="480" loading="lazy" alt="Updated YomuHub home screen with Children’s books and Young adult as separate horizontally scrolling rows"></div><figcaption><h3>Browse: books sorted by genre</h3><dl><div><dt>What we saw</dt><dd>Every book sat in one pile with no organization.</dd></div><div><dt class="fix">What I changed</dt><dd>Each genre is now its own row that scrolls sideways, so readers can skim by interest.</dd></div></dl></figcaption></figure><figure class="fx-card"><div class="fx-shot"><img src="yomuhub-fix-interests.webp" width="480" loading="lazy" alt="Updated YomuHub onboarding screen asking What books interest you, with Children’s books, Kids and an Other option with a text field"></div><figcaption><h3>Onboarding: room for kids’ books</h3><dl><div><dt>What we saw</dt><dd>There were few children’s book interests to pick from.</dd></div><div><dt class="fix">What I changed</dt><dd>Added children’s book interests and an “Other” option where users can type their own.</dd></div></dl></figcaption></figure></div>
+        <div class="fx-note"><div class="fx-sw" aria-hidden="true"><span style="background:#e6b66e">Aa</span>&rarr;<span style="background:#395d66">Aa</span></div><p><b>Across every screen:</b> participants squinted at white text on yellow, especially on buttons and filter chips, so every white-on-yellow element became white on blue.</p></div>
+        <p class="txt">I documented every change in a hand-off doc so Eric and Rimsha could build them before the pilot. Alerts and saved genres are planned for after it.</p>
       </section>
 
       <section id="yomuhub-final" data-sec>
@@ -880,7 +922,7 @@ html.pg-on header{background:none}
         <div class="facts">
           <div class="fact"><b>Role</b><span>Designer</span></div>
           <div class="fact"><b>Tools</b><span>Photoshop, Illustrator &amp; InDesign</span></div>
-          <div class="fact"><b>Timeline</b><span>Fall 2026</span></div>
+          <div class="fact"><b>Timeline</b><span>Sep – Dec 2026</span></div>
         </div>
       </section>
 
