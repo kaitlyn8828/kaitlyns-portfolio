@@ -346,7 +346,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 .pc:hover .frame img,.pc:hover .frame video{transform:scale(1.04)}
 @media (hover:none){.pc:hover .frame{transform:none;box-shadow:none}.pc:hover .frame img,.pc:hover .frame video{transform:none}}
 .frame img{display:block;width:100%;height:100%;object-fit:cover}
-@media (min-width:901px){#work .pc:last-child:nth-child(odd){grid-column:1/-1}#work .pc:last-child:nth-child(odd) .frame{aspect-ratio:21/9}#work .pc:last-child:nth-child(odd) .frame video{position:absolute;inset:0}}
+.frame.e{background:#fff}.frame.e::after{content:"";position:absolute;inset:0;border:2px solid var(--bubble);border-radius:inherit;pointer-events:none}
 .frame video{display:block;width:100%;height:100%;object-fit:cover}
 .frame.a{background:#7a6fd6}.frame.b{background:var(--berry)}.frame.c{background:#87121b}.frame.c video{object-fit:cover}.frame.d{background:var(--bubble)}
 
@@ -621,6 +621,12 @@ html.pg-on header{background:none}
       <h2>Designing a Lunar New Year experience for Fallsview Casino</h2>
       <p>Establishing the visual identity of a cultural festival, following an applied visual language and effectively demonstrating the system.</p>
       <div class="tags"><span class="tag">Festival Design</span><span class="tag">Brand Identity</span><span class="tag">Wayfinding</span></div>
+    </a>
+    <a class="pc" href="#playground">
+      <div class="frame e" data-view="See Playground"><img src="playground-thumb.webp" width="1600" height="1067" alt="The Playground canvas zoomed out, with motion, zine, poster and web pieces arranged in a heart"></div>
+      <h2>Playground</h2>
+      <p>Creative experiments, illustrations and graphics</p>
+      <div class="tags"><span class="tag">Motion</span><span class="tag">Editorial</span><span class="tag">Illustration</span></div>
     </a>
   </div>
 
@@ -1023,7 +1029,7 @@ html.pg-on header{background:none}
   document.documentElement.classList.add('cc');
   addEventListener('mousemove',function(e){d.style.opacity=1;d.style.translate=e.clientX+'px '+e.clientY+'px'},{passive:true});
   document.documentElement.addEventListener('mouseleave',function(){d.style.opacity=0});
-  document.addEventListener('mouseover',function(e){var t=e.target.closest?e.target:null,card=t&&t.closest('.frame'),tk=!card&&t&&t.closest('.ticker .tile'),link=t&&t.closest('a,button');var pe=!card&&!tk&&t&&t.closest('[data-pill]'),soon=!card&&!tk&&t&&(t.closest('[data-soon]')||pe),pl=!card&&!tk&&!soon&&t&&t.closest('a.pg-item[data-link]');if(card||tk||soon||pl)d.querySelector('.dot-t').firstChild.nodeValue=soon?(pe?pe.getAttribute('data-pill'):'Coming soon'):pl?(pl.getAttribute('data-link')||'View prototype'):tk?'View':'View Case Study';d.classList.toggle('view',!!(card||tk||soon||pl));d.classList.toggle('vs',!!tk);d.classList.toggle('soon',!!soon);d.classList.toggle('ms',!!pe);d.classList.toggle('hot',!card&&!tk&&!pl&&!!link)});
+  document.addEventListener('mouseover',function(e){var t=e.target.closest?e.target:null,card=t&&t.closest('.frame'),tk=!card&&t&&t.closest('.ticker .tile'),link=t&&t.closest('a,button');var pe=!card&&!tk&&t&&t.closest('[data-pill]'),soon=!card&&!tk&&t&&(t.closest('[data-soon]')||pe),pl=!card&&!tk&&!soon&&t&&t.closest('a.pg-item[data-link]');if(card||tk||soon||pl)d.querySelector('.dot-t').firstChild.nodeValue=soon?(pe?pe.getAttribute('data-pill'):'Coming soon'):pl?(pl.getAttribute('data-link')||'View prototype'):tk?'View':(card&&card.getAttribute('data-view'))||'View Case Study';d.classList.toggle('view',!!(card||tk||soon||pl));d.classList.toggle('vs',!!tk);d.classList.toggle('soon',!!soon);d.classList.toggle('ms',!!pe);d.classList.toggle('hot',!card&&!tk&&!pl&&!!link)});
 })();
 (function(){
   var el=document.getElementById('t'),lines=[el.textContent,'less overwhelming.','easy to navigate.'],n=0,full=lines[0],i=0,del=false;
