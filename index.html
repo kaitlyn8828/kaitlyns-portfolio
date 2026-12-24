@@ -1119,10 +1119,10 @@ html.pg-on header{background:none}
   for(var i=0;i<N;i++){var t=2*Math.PI*i/N,sn=Math.sin(t);pts.push([16*sn*sn*sn,-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))])}
   for(i=1;i<=N;i++){var p=pts[i-1],q=pts[i%N];len.push(len[i-1]+Math.hypot(q[0]-p[0],q[1]-p[1]))}
   /* 14 spots around the heart, starting at the top dip; the rest are placeholders for now */
-  var PH=['ph','','',4/3],CM=['vid','adulthood-loop.mp4','Adulthood',16/9],I=items;
+  var PH=['ph','','',4/3],CM=['vid','adulthood-loop.mp4','Adulthood',16/9],BL=['vid','breaking-the-loop.mp4','Breaking the Loop',1810/1138],I=items;
   var A0=['asc','a0','',4/3],A1=['asc','a1','',4/3],A1F=['asc','a1 flip','',4/3],A0F=['asc','a0 flip','',4/3];
   var B=['asc','a2','',4/3,'Miffy <3'];var C=['asc','a3','',4/3];
-  var seq=[I[0],C,I[6],A1,I[2],A0F,I[4],I[7],CM,I[3],A1F,I[5],B,I[1]];
+  var seq=[I[0],C,I[6],A1,I[2],BL,I[4],I[7],CM,I[3],A1F,I[5],B,I[1]];
   var P=len[N],frag=document.createDocumentFragment(),j=0;
   var rects=[];
   seq.forEach(function(it,n){
